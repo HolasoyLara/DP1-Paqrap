@@ -30,15 +30,35 @@ base de datos en `/var/lib/paqrap`.
    ```
 
    El script copia `dist\paqrap-app.jar` y `scripts/linux/desplegar-vm.sh` a la VM por `scp`, y ejecuta la
-   instalación con `sudo` (le pedirá la contraseña de SSH y la de `sudo`). Opciones:
+   instalación con `sudo`. Pide la contraseña tres veces: para copiar, para conectarse y para `sudo` (la VM
+   corta la conexión si pasan 2 minutos sin escribirla). Opciones:
 
    - `-Puerto 9090`: otro puerto (solo se usa la primera vez; luego se cambia en la configuración).
+   - `-Nginx`: publica la app en el puerto 80 a través de nginx (ver abajo).
+   - `-Jar ruta\paqrap-app.jar`: publica un `.jar` compilado en otra carpeta.
    - `-Compilar`: compila antes de publicar.
 
-3. Abra `http://10.0.0.25:8080` en el navegador.
+3. Abra `http://10.0.0.25:8080` en el navegador (o `http://10.0.0.25/` con `-Nginx`).
 
 Para **actualizar** a una versión nueva, repita los pasos 1 y 2: el script reemplaza el `.jar`, guarda el
 anterior como respaldo y reinicia el servicio. La base de datos y la configuración se conservan.
+
+### VM con solo el puerto 80 abierto (nginx)
+
+En las VM del laboratorio, desde fuera solo se puede entrar por los puertos 22 y 80, y en el 80 ya hay un
+**nginx** que publica un **Tomcat** (que ocupa el 8080). En ese caso:
+
+```powershell
+.\PUBLICAR-VM.bat usuario@vm.inf.pucp.edu.pe -Puerto 8081 -Nginx
+```
+
+- PaqRap queda en `127.0.0.1:8081` (solo accesible dentro de la VM) y nginx lo publica en el puerto 80:
+  `http://vm.inf.pucp.edu.pe/`.
+- El script desactiva los sitios de nginx que ocupaban el puerto 80 (sus archivos no se borran: quedan en
+  `/etc/nginx/sites-available`) y al final muestra los comandos para volver a la configuración anterior.
+- Tomcat sigue funcionando en el 8080, pero su página deja de verse desde fuera.
+- Solo cambia nginx después de comprobar que PaqRap responde, y si la configuración nueva no es válida
+  restaura la anterior.
 
 ## Opción B: manual, desde la propia VM
 

@@ -1,10 +1,10 @@
 @echo off
 rem PaqRap: publica la version compilada en una VM Linux por SSH.
-rem Uso: PUBLICAR-VM.bat usuario@servidor [-Puerto 8080] [-Compilar]
+rem Uso: PUBLICAR-VM.bat usuario@servidor [-Puerto 8080] [-Nginx] [-Jar ruta\paqrap-app.jar] [-Compilar]
 setlocal
 title PaqRap - Publicar en la VM
 if "%~1"=="" (
-  echo Uso: PUBLICAR-VM.bat usuario@servidor [-Puerto 8080] [-Compilar]
+  echo Uso: PUBLICAR-VM.bat usuario@servidor [-Puerto 8080] [-Nginx] [-Jar ruta\paqrap-app.jar] [-Compilar]
   pause
   exit /b 1
 )
